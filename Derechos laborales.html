@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derechos Laborales en Argentina</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #0A2342;
+    --celeste: #1B6CA8;
+    --celeste-claro: #4DACD9;
+    --amarillo: #F5C518;
+    --blanco: #F8F5EE;
+    --crema: #EDE8DC;
+    --gris: #8A8A8A;
+    --verde: #2E8B57;
+    --rojo: #C0392B;
+    --naranja: #E67E22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--azul);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .page {
+    width: 900px;
+    margin: 0 auto;
+    background: var(--blanco);
+    position: relative;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 48px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: var(--celeste);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    background: var(--amarillo);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+
+  .header-flag {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .flag-stripe {
+    height: 6px;
+    border-radius: 3px;
+    flex: 1;
+  }
+
+  .flag-stripe:nth-child(1), .flag-stripe:nth-child(3) { background: var(--celeste-claro); }
+  .flag-stripe:nth-child(2) { background: var(--blanco); }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--azul);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--blanco);
+    position: relative;
+    z-index: 1;
+  }
+
+  .header h1 span {
+    color: var(--amarillo);
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--celeste-claro);
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .header-stat-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  .stat-pill .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--amarillo);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-pill .lbl {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* BODY */
+  .body {
+    padding: 0 48px 48px;
+    background: var(--blanco);
+  }
+
+  /* SECTION TITLES */
+  .section {
+    margin-top: 44px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--crema);
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--azul);
+    line-height: 1.2;
+  }
+
+  .section-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 2px;
+  }
+
+  /* ======= DERECHOS LABORALES ======= */
+  .derechos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .derecho-card {
+    background: var(--azul);
+    border-radius: 12px;
+    padding: 20px 16px;
+    color: var(--blanco);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .derecho-card::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .derecho-card .icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .derecho-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amarillo);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .derecho-card p {
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: rgba(248,245,238,0.82);
+  }
+
+  .derecho-card.highlight {
+    background: var(--celeste);
+  }
+
+  /* ======= OBLIGACIONES ======= */
+  .obligaciones-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .oblig-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--crema);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--celeste);
+  }
+
+  .oblig-item.warn {
+    border-left-color: var(--naranja);
+  }
+
+  .oblig-circle {
+    width: 32px;
+    height: 32px;
+    background: var(--azul);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .oblig-circle.warn { background: var(--naranja); }
+
+  .oblig-text h4 {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 3px;
+  }
+
+  .oblig-text p {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* ======= TRABAJO DECENTE ======= */
+  .oit-banner {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--celeste) 100%);
+    border-radius: 14px;
+    padding: 24px 28px;
+    color: var(--blanco);
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .oit-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--amarillo);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .oit-text h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--amarillo);
+  }
+
+  .oit-text p {
+    font-size: 12px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .pilar {
+    text-align: center;
+    background: var(--crema);
+    border-radius: 12px;
+    padding: 20px 12px;
+    border-top: 4px solid;
+  }
+
+  .pilar:nth-child(1) { border-color: var(--celeste); }
+  .pilar:nth-child(2) { border-color: var(--verde); }
+  .pilar:nth-child(3) { border-color: var(--naranja); }
+  .pilar:nth-child(4) { border-color: var(--rojo); }
+
+  .pilar .pilar-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+  .pilar h4 { font-size: 12px; font-weight: 700; color: var(--azul); line-height: 1.3; }
+
+  /* ======= LICENCIAS ======= */
+  .licencias-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .licencia-card {
+    border-radius: 12px;
+    padding: 20px 20px;
+    border: 2px solid;
+    position: relative;
+  }
+
+  .licencia-card.mat { background: #FFF5F8; border-color: #E8A4BB; }
+  .licencia-card.pat { background: #F0F8FF; border-color: #85C1E9; }
+  .licencia-card.vac { background: #F0FFF4; border-color: #82E0AA; }
+  .licencia-card.enf { background: #FFF9E6; border-color: #F7DC6F; }
+  .licencia-card.mat2 { background: #F8F0FF; border-color: #BB8FEC; }
+  .licencia-card.due { background: #FFF3E6; border-color: #F0A060; }
+
+  .licencia-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .licencia-icon {
+    font-size: 26px;
+  }
+
+  .licencia-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--azul);
+  }
+
+  .licencia-dias {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--amarillo);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .licencia-card p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .licencia-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(10,35,66,0.1);
+    color: var(--azul);
+    margin-top: 6px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--crema), transparent);
+    margin: 8px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--azul);
+    padding: 22px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+  }
+
+  .footer-badge {
+    background: var(--amarillo);
+    color: var(--azul);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+
+  .law-ref {
+    font-size: 10px;
+    color: var(--gris);
+    margin-top: 6px;
+    display: block;
+    font-style: italic;
+  }
+
+  /* Wide card spanning 2 cols */
+  .span2 { grid-column: span 2; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-flag">
+      <div class="flag-stripe"></div>
+      <div class="flag-stripe"></div>
+      <div class="flag-stripe"></div>
+    </div>
+    <div class="header-badge">República Argentina · Ley 20.744</div>
+    <h1>Derechos <span>Laborales</span><br>en Argentina</h1>
+    <p class="header-sub">Guía sobre derechos del trabajador, obligaciones del empleador, trabajo decente y licencias según la Ley de Contrato de Trabajo.</p>
+    <div class="header-stat-row">
+      <div class="stat-pill">
+        <span class="num">20.744</span>
+        <span class="lbl">Ley de Contrato de Trabajo</span>
+      </div>
+      <div class="stat-pill">
+        <span class="num">90</span>
+        <span class="lbl">Días de maternidad</span>
+      </div>
+      <div class="stat-pill">
+        <span class="num">14</span>
+        <span class="lbl">Días mín. de vacaciones</span>
+      </div>
+      <div class="stat-pill">
+        <span class="num">OIT</span>
+        <span class="lbl">Marco de trabajo decente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- ① DERECHOS LABORALES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EBF4FF;">⚖️</div>
+        <div>
+          <div class="section-num">01 · Derechos laborales</div>
+          <div class="section-title">Lo que protege la ley al trabajador</div>
+        </div>
+      </div>
+
+      <div class="derechos-grid">
+        <div class="derecho-card">
+          <span class="icon">💰</span>
+          <h3>Remuneración justa</h3>
+          <p>Derecho a percibir un salario no inferior al Salario Mínimo Vital y Móvil (SMVM), actualizado periódicamente.</p>
+          <span class="law-ref">Art. 116 LCT</span>
+        </div>
+        <div class="derecho-card highlight">
+          <span class="icon">🕐</span>
+          <h3>Jornada limitada</h3>
+          <p>Máximo 8 hs. diarias y 48 hs. semanales. Las horas extra tienen recargo del 50% (días hábiles) y 100% (feriados).</p>
+          <span class="law-ref">Ley 11.544 · Art. 201 LCT</span>
+        </div>
+        <div class="derecho-card">
+          <span class="icon">🛡️</span>
+          <h3>Estabilidad laboral</h3>
+          <p>Protección ante el despido arbitrario. El empleador debe abonar indemnización equivalente a 1 mes por año trabajado.</p>
+          <span class="law-ref">Art. 245 LCT</span>
+        </div>
+        <div class="derecho-card">
+          <span class="icon">🤝</span>
+          <h3>Organización sindical</h3>
+          <p>Derecho a afiliarse a sindicatos, participar en negociaciones colectivas y ejercer la representación gremial.</p>
+          <span class="law-ref">Ley 23.551</span>
+        </div>
+        <div class="derecho-card highlight">
+          <span class="icon">🏥</span>
+          <h3>Seguridad e higiene</h3>
+          <p>Ambiente de trabajo seguro y saludable. Cobertura por ART ante accidentes de trabajo y enfermedades profesionales.</p>
+          <span class="law-ref">Ley 24.557 · Ley 19.587</span>
+        </div>
+        <div class="derecho-card">
+          <span class="icon">👶</span>
+          <h3>No discriminación</h3>
+          <p>Igualdad de trato sin distinción de sexo, religión, raza u orientación política. Especial protección a grupos vulnerables.</p>
+          <span class="law-ref">Art. 17 LCT · Ley 23.592</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② OBLIGACIONES DEL EMPLEADOR -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FFF8E8;">🏢</div>
+        <div>
+          <div class="section-num">02 · Obligaciones del empleador</div>
+          <div class="section-title">Deberes indelegables de quien contrata</div>
+        </div>
+      </div>
+
+      <div class="obligaciones-list">
+        <div class="oblig-item">
+          <div class="oblig-circle">📋</div>
+          <div class="oblig-text">
+            <h4>Registro del trabajador</h4>
+            <p>Inscribir al empleado en el libro especial del Art. 52 LCT y en los organismos de la seguridad social (AFIP).</p>
+          </div>
+        </div>
+        <div class="oblig-item">
+          <div class="oblig-circle">💳</div>
+          <div class="oblig-text">
+            <h4>Pago puntual del salario</h4>
+            <p>Abonar la remuneración en tiempo y forma; quincenalmente o mensualmente según el convenio aplicable.</p>
+          </div>
+        </div>
+        <div class="oblig-item warn">
+          <div class="oblig-circle warn">⚠️</div>
+          <div class="oblig-text">
+            <h4>Aportes y contribuciones</h4>
+            <p>Retener y depositar los aportes jubilatorios, obra social y ART en los plazos legales. La omisión genera sanciones severas.</p>
+          </div>
+        </div>
+        <div class="oblig-item">
+          <div class="oblig-circle">🧾</div>
+          <div class="oblig-text">
+            <h4>Recibo de sueldo</h4>
+            <p>Entregar constancia de pago detallada con todos los rubros, retenciones y aportes efectuados. El trabajador firma sin carácter cancelatorio pleno.</p>
+          </div>
+        </div>
+        <div class="oblig-item">
+          <div class="oblig-circle">🔒</div>
+          <div class="oblig-text">
+            <h4>Seguridad laboral</h4>
+            <p>Proveer equipos de protección personal, capacitar al personal y cumplir con las normas de higiene y seguridad.</p>
+          </div>
+        </div>
+        <div class="oblig-item warn">
+          <div class="oblig-circle warn">❌</div>
+          <div class="oblig-text">
+            <h4>Prohibición de trabajo no registrado</h4>
+            <p>"Trabajo en negro" conlleva multas elevadas, presunción de relación laboral por 1 año mínimo y sanciones penales.</p>
+          </div>
+        </div>
+        <div class="oblig-item">
+          <div class="oblig-circle">📂</div>
+          <div class="oblig-text">
+            <h4>Conservar documentación</h4>
+            <p>Mantener registros laborales por 10 años. Facilitar inspecciones del Ministerio de Trabajo.</p>
+          </div>
+        </div>
+        <div class="oblig-item">
+          <div class="oblig-circle">🌐</div>
+          <div class="oblig-text">
+            <h4>Teletrabajo</h4>
+            <p>Ley 27.555: proveer equipamiento, conectividad y respetar el derecho a la desconexión digital fuera del horario laboral.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ TRABAJO DECENTE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#E8FFF0;">🌿</div>
+        <div>
+          <div class="section-num">03 · Trabajo decente</div>
+          <div class="section-title">El concepto de la OIT adoptado por Argentina</div>
+        </div>
+      </div>
+
+      <div class="oit-banner">
+        <div class="oit-logo">OIT</div>
+        <div class="oit-text">
+          <h3>Organización Internacional del Trabajo</h3>
+          <p>El "trabajo decente" fue definido por la OIT en 1999. Argentina lo adoptó como política pública y está incorporado en los convenios colectivos y en el Plan Nacional de Trabajo Decente. Implica que el empleo sea productivo, libre, igualitario y seguro.</p>
+        </div>
+      </div>
+
+      <div class="pilares-grid">
+        <div class="pilar">
+          <span class="pilar-icon">💼</span>
+          <h4>Empleo productivo y libremente elegido</h4>
+        </div>
+        <div class="pilar">
+          <span class="pilar-icon">🛡️</span>
+          <h4>Derechos en el trabajo reconocidos</h4>
+        </div>
+        <div class="pilar">
+          <span class="pilar-icon">🗣️</span>
+          <h4>Diálogo social y representación</h4>
+        </div>
+        <div class="pilar">
+          <span class="pilar-icon">🏛️</span>
+          <h4>Protección social universal</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ LICENCIAS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#F5F0FF;">🗓️</div>
+        <div>
+          <div class="section-num">04 · Licencias laborales</div>
+          <div class="section-title">Descansos y permisos garantizados por ley</div>
+        </div>
+      </div>
+
+      <div class="licencias-grid">
+        <div class="licencia-card mat">
+          <div class="licencia-top">
+            <span class="licencia-icon">🤱</span>
+            <h3>Licencia por Maternidad</h3>
+          </div>
+          <div class="licencia-dias">90 días</div>
+          <p>45 días antes y 45 días después del parto (puede modificarse a 30/60 días). La trabajadora percibe una asignación de la ANSES equivalente al salario bruto.</p>
+          <span class="licencia-tag">Art. 177 LCT · ANSES</span>
+        </div>
+
+        <div class="licencia-card pat">
+          <div class="licencia-top">
+            <span class="licencia-icon">👨‍👶</span>
+            <h3>Licencia por Paternidad</h3>
+          </div>
+          <div class="licencia-dias">2 días</div>
+          <p>Licencia mínima legal según LCT. Muchos convenios colectivos amplían a 10, 15 o más días. Se cobra con goce de sueldo completo.</p>
+          <span class="licencia-tag">Art. 158 LCT · Conv. Colectivos</span>
+        </div>
+
+        <div class="licencia-card vac">
+          <div class="licencia-top">
+            <span class="licencia-icon">🏖️</span>
+            <h3>Vacaciones Anuales</h3>
+          </div>
+          <div class="licencia-dias">14 – 35 días</div>
+          <p><strong>14 días</strong> hasta 5 años de antigüedad · <strong>21 días</strong> entre 5 y 10 años · <strong>28 días</strong> entre 10 y 20 años · <strong>35 días</strong> más de 20 años. Con goce de salario.</p>
+          <span class="licencia-tag">Art. 150 LCT</span>
+        </div>
+
+        <div class="licencia-card enf">
+          <div class="licencia-top">
+            <span class="licencia-icon">🏥</span>
+            <h3>Licencia por Enfermedad</h3>
+          </div>
+          <div class="licencia-dias">3 – 12 meses</div>
+          <p>Con hasta 5 años de antigüedad: <strong>3 meses</strong> con cargas de familia / <strong>6 meses</strong>. Más de 5 años: <strong>6 meses</strong> / <strong>12 meses</strong>. Con goce de salario completo.</p>
+          <span class="licencia-tag">Art. 208 LCT</span>
+        </div>
+
+        <div class="licencia-card mat2">
+          <div class="licencia-top">
+            <span class="licencia-icon">💍</span>
+            <h3>Licencia por Matrimonio</h3>
+          </div>
+          <div class="licencia-dias">10 días</div>
+          <p>Diez días corridos con goce de sueldo por contraer matrimonio. Aplica tanto para unión civil como matrimonio igualitario.</p>
+          <span class="licencia-tag">Art. 158 LCT</span>
+        </div>
+
+        <div class="licencia-card due">
+          <div class="licencia-top">
+            <span class="licencia-icon">🖤</span>
+            <h3>Licencia por Duelo</h3>
+          </div>
+          <div class="licencia-dias">3 días</div>
+          <p>Tres días corridos por fallecimiento de cónyuge, hijos o padres. Un día por fallecimiento de hermanos. Convenios pueden ampliar.</p>
+          <span class="licencia-tag">Art. 158 LCT</span>
+        </div>
+      </div>
+
+      <!-- Extra licenses row -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;">
+        <div style="background: var(--crema); border-radius: 10px; padding: 14px 16px; border-top: 3px solid var(--celeste);">
+          <div style="font-size:20px; margin-bottom:6px;">📚</div>
+          <div style="font-size:12px; font-weight:700; color:var(--azul); margin-bottom:4px;">Examen / Estudio</div>
+          <div style="font-size:11px; color:#555; line-height:1.5;">2 días por examen de educación formal, hasta 10 días por año corrido.</div>
+        </div>
+        <div style="background: var(--crema); border-radius: 10px; padding: 14px 16px; border-top: 3px solid var(--verde);">
+          <div style="font-size:20px; margin-bottom:6px;">🩸</div>
+          <div style="font-size:12px; font-weight:700; color:var(--azul); margin-bottom:4px;">Donación de sangre</div>
+          <div style="font-size:11px; color:#555; line-height:1.5;">1 día hábil sin descuento de sueldo por cada donación de sangre realizada.</div>
+        </div>
+        <div style="background: var(--crema); border-radius: 10px; padding: 14px 16px; border-top: 3px solid var(--naranja);">
+          <div style="font-size:20px; margin-bottom:6px;">⚡</div>
+          <div style="font-size:12px; font-weight:700; color:var(--azul); margin-bottom:4px;">Violencia de género</div>
+          <div style="font-size:11px; color:#555; line-height:1.5;">Ley Micaela y leyes provinciales contemplan licencias especiales para víctimas de violencia.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      Fuentes: Ley de Contrato de Trabajo N° 20.744 · Ley 11.544 · Ley 24.557 · Ley 23.551 · Ley 27.555 · OIT<br>
+      La información es de carácter orientativo. Consulte a un profesional laboral para casos concretos.
+    </div>
+    <div class="footer-badge">🇦🇷 Argentina Laboral</div>
+  </div>
+
+</div>
+</body>
+</html>
